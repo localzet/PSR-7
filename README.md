@@ -6,7 +6,7 @@ HTTP message objects, streams and URI utilities.
 
 ## Status and compatibility
 
-Core types live under localzet\PSR7. Installation and autoload checks are not proof of PSR-7 conformance; message immutability, stream behavior, URI encoding and interoperability need a dedicated test suite.
+Core types live under `localzet\PSR7`. The published v4.0.0 includes focused request and response immutability regressions. The current source also checks URI normalization and encoding, and stream operations (read, write, seek and detach). These checks are a focused project regression suite, not a complete PSR-7 conformance or interoperability test.
 
 The stable `v4.0.0` release targets Localzet Server `^7.0`. The historical `v3.0.2` release requires Server `^4.1`.
 
@@ -30,6 +30,8 @@ Use PSR-7 `4.x` with Server 7. Use the historical `3.x` line only with Server 4.
 composer validate --strict
 composer install
 composer dump-autoload --optimize --strict-psr
+composer lint
+composer test
 composer audit
 ```
 
